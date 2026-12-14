@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Portafolio personal de Agustin.">
+  <title>Agustin — Portafolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --ink: #1d2925;
+      --muted: #66716b;
+      --line: #d9ddd5;
+      --accent: #c4f06b;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { font-size: 15px; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
+    .brand span { color: #78827b; font-weight: 450; }
+    nav { display: flex; gap: 30px; }
+    nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: var(--ink); }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 48px; padding-block: 90px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: #8d9990; }
+    h1 { max-width: 700px; margin: 24px 0; font-size: clamp(58px, 9vw, 112px); line-height: .91; letter-spacing: -.085em; font-weight: 570; }
+    h1 em { font-family: var(--serif); font-weight: 400; }
+    .intro { max-width: 490px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; font-size: 13px; font-weight: 650; text-decoration: none; }
+    .arrow { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: transform .2s, background .2s; }
+    .hero-link:hover .arrow { transform: translate(3px, -3px); background: var(--accent); }
+    .visual { position: relative; display: grid; min-height: 360px; place-items: center; overflow: hidden; border-radius: 48% 48% 8px 8px; background: #e7e9df; }
+    .visual::before, .visual::after { position: absolute; content: ""; border: 1px solid rgba(29, 41, 37, .16); border-radius: 50%; }
+    .visual::before { width: 250px; height: 250px; }
+    .visual::after { width: 330px; height: 330px; }
+    .visual-mark { z-index: 1; display: grid; width: 126px; height: 126px; place-items: center; border-radius: 50%; background: var(--accent); font-family: var(--serif); font-size: 57px; letter-spacing: -.08em; }
+    .visual-note { position: absolute; right: 24px; bottom: 22px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    section { border-top: 1px solid var(--line); padding-block: 90px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 42px; }
+    .section-label { color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(34px, 5vw, 54px); font-weight: 520; letter-spacing: -.065em; }
+    .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; }
+    .about-grid p { max-width: 650px; margin: 0; color: var(--muted); font-size: 19px; line-height: 1.8; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px; border: 1px solid var(--line); border-radius: 5px; }
+    .project:nth-child(2) { background: #e9ebdf; }
+    .project-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .project h3 { margin: 35px 0 8px; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.04em; }
+    .project p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .contact { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .contact h2 { max-width: 600px; margin-top: 15px; }
+    .contact-note { max-width: 260px; margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      nav { gap: 16px; }
+      nav a { font-size: 12px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 76px; }
+      .visual { min-height: 300px; }
+      section { padding-block: 68px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { min-height: 220px; }
+      .contact { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      nav { gap: 11px; }
+      nav a { font-size: 11px; }
+      .section-head { align-items: start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#inicio">Agustin<span> / portafolio</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <p class="eyebrow">Portafolio personal</p>
+        <h1>Hola,<br>soy <em>Agustin.</em></h1>
+        <p class="intro">Un espacio para compartir lo que hago, las ideas que me inspiran y los proyectos que voy creando.</p>
+        <a class="hero-link" href="#proyectos">Explora mi trabajo <span class="arrow" aria-hidden="true">↘</span></a>
+      </div>
+      <div class="visual" aria-label="Monograma de Agustin">
+        <span class="visual-mark" aria-hidden="true">A.</span>
+        <span class="visual-note">Ideas en proceso</span>
+      </div>
+    </div>
+    <section id="sobre-mi">
+      <div class="wrap">
+        <div class="section-head"><span class="section-label">01 / Un poco sobre mí</span><h2>Conóceme</h2></div>
+        <div class="about-grid">
+          <span class="section-label">Curiosidad primero</span>
+          <p>Me gusta aprender, explorar nuevas ideas y convertirlas en algo concreto. Este portafolio es mi rincón para reunir proyectos, aprendizajes y cosas que me entusiasman.</p>
+        </div>
+      </div>
+    </section>
+    <section id="proyectos">
+      <div class="wrap">
+        <div class="section-head"><span class="section-label">02 / Lo que voy creando</span><h2>Proyectos</h2></div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><span>01 — En preparación</span><span>↗</span></div>
+            <div><h3>Un proyecto por descubrir</h3><p>Pronto compartiré aquí uno de mis trabajos y el proceso detrás de él.</p></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span>02 — En preparación</span><span>↗</span></div>
+            <div><h3>Más ideas en camino</h3><p>Este espacio crecerá con nuevas experiencias, experimentos y aprendizajes.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="contacto">
+      <div class="wrap contact">
+        <div><span class="section-label">03 / Hablemos</span><h2>¿Tienes una idea en mente?</h2></div>
+        <p class="contact-note">Añadiré aquí mis datos de contacto pronto. Mientras tanto, puedes explorar mis proyectos en esta página.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Agustin</span><span>Hecho con curiosidad.</span></footer>
+</body>
+</html>
